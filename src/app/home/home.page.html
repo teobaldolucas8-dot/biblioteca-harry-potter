@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Biblioteca Harry Potter</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button expand="block"
+    (click)="buscarLivros()"
+    [disabled]="carregando">
+    Buscar Livros
+  </ion-button>
+
+  <div *ngIf="carregando" class="carregamento">
+    <ion-spinner></ion-spinner>
+    <p>Carregando livros...</p>
+  </div>
+
+  <ion-text color="danger" *ngIf="erro">
+    <p>{{ erro }}</p>
+  </ion-text>
+
+  <ion-card *ngIf="livroSelecionado as livro">
+
+    <img
+      [src]="livro.cover"
+      [alt]="livro.title"
+      style="width: 180px; display: block; margin: 20px auto;"
+    />
+
+    <ion-card-header>
+      <ion-card-title>
+        {{ livro.title }}
+      </ion-card-title>
+
+      <ion-card-subtitle>
+        Ano: {{ obterAno(livro.releaseDate) }}
+      </ion-card-subtitle>
+    </ion-card-header>
+
+  </ion-card>
+
+  <ion-list *ngIf="livros.length > 0">
+
+    <ion-item
+      *ngFor="let livro of livros"
+      [button]="true"
+      (click)="selecionarLivro(livro)">
+
+      <ion-label class="ion-text-wrap">
+        <h2>{{ livro.title }}</h2>
+        <p>{{ obterAno(livro.releaseDate) }}</p>
+      </ion-label>
+
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>
